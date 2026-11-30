@@ -1,0 +1,123 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOTVERSE AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b0b16;color:#f5f3ff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 7%;border-bottom:1px solid #292943;
+ font-size:23px;font-weight:bold;
+}
+header span,h1 span{color:#a78bfa}
+main{max-width:950px;margin:65px auto;padding:20px}
+.hero{text-align:center;margin-bottom:35px}
+.tag{
+ display:inline-block;padding:9px 16px;border-radius:30px;
+ background:#8b5cf622;border:1px solid #8b5cf6;
+ color:#d8caff;font-size:13px
+}
+h1{font-size:48px;margin:20px 0}
+p{color:#aaa8c2;line-height:1.8}
+.panel{
+ background:#151528;border:1px solid #292943;
+ padding:25px;border-radius:18px
+}
+textarea{
+ width:100%;height:150px;background:#0d0d1b;
+ color:white;border:1px solid #393954;
+ border-radius:12px;padding:15px;font-size:16px;
+}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.chip{
+ background:#20203a;color:white;border:1px solid #393954;
+ padding:10px 14px;border-radius:25px;cursor:pointer
+}
+.chip.active{border-color:#a78bfa;background:#8b5cf633}
+.primary{
+ width:100%;padding:16px;border:0;border-radius:12px;
+ background:linear-gradient(100deg,#8b5cf6,#bd5cff);
+ color:white;font-size:16px;font-weight:bold;cursor:pointer
+}
+#result{
+ display:none;margin-top:18px;padding:15px;
+ background:#00d69a18;border:1px solid #00d69a;
+ border-radius:12px;white-space:pre-wrap
+}
+footer{text-align:center;padding:35px;color:#777}
+@media(max-width:600px){
+ h1{font-size:35px}
+ main{margin:30px auto}
+}
+</style>
+</head>
+<body>
+<header>BOTVERSE <span>AI</span></header>
+
+<main>
+<section class="hero">
+ <span class="tag">من فكرتك إلى بوت ديسكورد</span>
+ <h1>اصنع بوتك <span>بذكاء</span></h1>
+ <p>اكتب وصف البوت الذي تريده وحدد الأنظمة المطلوبة.</p>
+</section>
+
+<section class="panel">
+ <h2>ماذا تريد أن نبني لك؟</h2>
+ <p>اكتب طلبك باللغة العربية:</p>
+
+ <textarea id="prompt"
+ placeholder="مثال: أريد بوتاً عسكرياً يحتوي على التذاكر والترقيات والإنذارات..."></textarea>
+
+ <div class="chips">
+  <button class="chip active">التذاكر</button>
+  <button class="chip">الإدارة والحماية</button>
+  <button class="chip">الترقيات</button>
+  <button class="chip">الإنذارات</button>
+  <button class="chip">الترحيب</button>
+  <button class="chip">الرتب والصلاحيات</button>
+  <button class="chip">المستويات</button>
+  <button class="chip">أنظمة RP</button>
+ </div>
+
+ <button class="primary" id="build">جهّز مواصفات البوت</button>
+ <div id="result"></div>
+</section>
+</main>
+
+<footer>BOTVERSE AI © 2026</footer>
+
+<script>
+document.querySelectorAll('.chip').forEach(button=>{
+ button.addEventListener('click',()=>{
+  button.classList.toggle('active');
+ });
+});
+
+document.getElementById('build').addEventListener('click',()=>{
+ const prompt=document.getElementById('prompt').value.trim();
+ const selected=[...document.querySelectorAll('.chip.active')]
+ .map(button=>button.textContent);
+ const result=document.getElementById('result');
+
+ result.style.display='block';
+
+ if(!prompt){
+  result.textContent='اكتب وصف البوت أولاً.';
+  return;
+ }
+
+ result.textContent=
+ 'تم تجهيز ملخص طلبك التجريبي!\\n\\n'+
+ 'الوصف: '+prompt+'\\n'+
+ 'الأنظمة: '+selected.join('، ');
+});
+</script>
+</body>
+</html>
